@@ -32,18 +32,18 @@ Build the shell of the personal finance app on mock data, so I can see income, s
   - `mortgageSchedule(mortgage)`: amortisation rows with overrides applied
   - `mortgageSummary(data, period)`: total paid, interest paid, capital repaid, balance, equity (split into repayments vs property value change)
   - `netWorth(data, month)` and `netWorthHistory(data)`
-- `FinanceProvider.tsx` + `useFinance()`: in-memory state seeded from mock data, with actions to add/update categories, monthly entries, account balances, property values and mortgage terms/overrides. Mounted in `app/layout.tsx`.
+- `components/providers/FinanceProvider.tsx` + `useFinance()`: in-memory state seeded from mock data, with actions to add/update categories, monthly entries, account balances, property values and mortgage terms/overrides. Mounted in `app/layout.tsx`.
 
 ## Pages
 
 ### Overview — `/`
 
-- Period toggle: Last month / This year / All time
+- Period toggle: Last month / This year / All time. Periods are anchored to the latest recorded month, not today's date, so prerendering stays static.
 - Four headline tiles: Income, Expenses (vs target), Savings, Investments — period total plus monthly average
 - Second row: Net worth (with change over the period), Mortgage (balance, equity, interest paid in period), Left over
 - Spending against targets, grouped, with over/under badges
 - Yearly items progress (e.g. "Holidays: £1,800 of £3,000")
-- "Start check-in" links to the current month's entry
+- "Start check-in" opens the month after the latest recorded one
 
 ### Money — `/money` (tabs)
 
@@ -61,8 +61,8 @@ Stays a placeholder.
 | Layer | Components |
 | --- | --- |
 | Atoms | `Amount`, `Badge`, `Select`, `Label` |
-| Molecules | `StatTile`, `FormField`, `CurrencyField`, `MonthPicker`, `SegmentedControl`, `TargetBar`, `Tabs`, `Dialog` |
-| Organisms | `OverviewTiles`, `NetWorthCard`, `MortgageSummaryCard`, `BudgetStatusList`, `YearlyItemsCard`, `MoneySubNav`, `MonthList`, `MonthlyEntryForm`, `CategoryTargetsTable`, `AccountsList`, `MortgageTermsForm`, `MortgageSchedule` |
+| Molecules | `StatTile`, `FormField`, `CurrencyField`, `MonthPicker`, `SegmentedControl`, `TargetBar`, `Tabs`, `Dialog`, `VarianceBadge`, `SummaryList` |
+| Organisms | `OverviewTiles`, `LeftOverCard`, `NetWorthCard`, `MortgageSummaryCard`, `BudgetStatusList`, `YearlyItemsCard`, `MoneySubNav`, `MonthList`, `AddMonthDialog`, `MonthlyEntryForm`, `BudgetPlanSummary`, `CategoryTargetsTable`, `CategoryDialog`, `GroupDialog`, `AccountsList`, `AccountDialog`, `PropertyCard`, `ValueDialog`, `MortgageTermsCard`, `MortgageTermsDialog`, `MortgageSchedule`, `MortgageOverrideDialog` |
 | Templates | `DashboardTemplate`, `MoneyTemplate` |
 
 Existing pieces to reuse: `Button`, `IconButton`, `Input`, `Text`, `Card`, `ProgressBar`, `AccountMenu`, `AppHeader`, `PageTemplate`.
@@ -71,60 +71,63 @@ Existing pieces to reuse: `Button`, `IconButton`, `Input`, `Text`, `Card`, `Prog
 
 ### 1. Data foundation
 
-- [ ] Types in `lib/finance/types.ts`
-- [ ] Mock data in `lib/finance/mockData.ts`
-- [ ] Calculation functions in `lib/finance/calculations.ts`
-- [ ] GBP formatting helper
-- [ ] `FinanceProvider` and `useFinance()`, mounted in `app/layout.tsx`
+- [x] Types in `lib/finance/types.ts`
+- [x] Mock data in `lib/finance/mockData.ts` (Oct 2025 – Nov 2026)
+- [x] Calculation functions in `lib/finance/calculations.ts`
+- [x] GBP and month formatting in `lib/finance/format.ts`; month helpers in `lib/finance/months.ts`
+- [x] `FinanceProvider` and `useFinance()` in `components/providers/FinanceProvider.tsx`, mounted in `app/layout.tsx`
+- [x] `positive` and `negative` theme colours
 
 ### 2. Building blocks
 
-- [ ] Atoms: `Amount`, `Badge`, `Select`, `Label`
-- [ ] Molecules: `StatTile`, `FormField`, `CurrencyField`, `MonthPicker`, `SegmentedControl`, `TargetBar`, `Tabs`, `Dialog`
+- [x] Atoms: `Amount`, `Badge`, `Select`, `Label`
+- [x] Molecules: `StatTile`, `FormField`, `CurrencyField`, `MonthPicker`, `SegmentedControl`, `TargetBar`, `Tabs`, `Dialog`
+- [x] Extra molecules: `VarianceBadge` (over/under/on target), `SummaryList` (label + amount rows)
 
 ### 3. Overview
 
-- [ ] `DashboardTemplate`
-- [ ] `OverviewTiles` with period toggle
-- [ ] `NetWorthCard`, `MortgageSummaryCard`
-- [ ] `BudgetStatusList`, `YearlyItemsCard`
-- [ ] Wire `app/page.tsx`
+- [x] `DashboardTemplate`
+- [x] `OverviewTiles` with period toggle
+- [x] `LeftOverCard`, `NetWorthCard`, `MortgageSummaryCard`
+- [x] `BudgetStatusList`, `YearlyItemsCard`
+- [x] Wire `app/page.tsx`
+- [x] "Start check-in" opens the month after the latest recorded one
 
 ### 4. Money structure
 
-- [ ] `MoneyTemplate` and `MoneySubNav`
-- [ ] Routes: `/money/monthly`, `/money/monthly/[month]`, `/money/budget`, `/money/accounts`, `/money/mortgage`
-- [ ] Empty states
+- [x] `MoneyTemplate` and `MoneySubNav`
+- [x] Routes: `/money/monthly`, `/money/monthly/[month]`, `/money/budget`, `/money/accounts`, `/money/mortgage`
+- [x] Empty states
 
 ### 5. Budget
 
-- [ ] `CategoryTargetsTable` grouped by category group
-- [ ] Add/edit/archive categories and groups via `Dialog`
-- [ ] Monthly vs yearly cadence and targets
+- [x] `CategoryTargetsTable` grouped by category group
+- [x] Add/edit/archive categories and groups via `Dialog`
+- [x] Monthly vs yearly cadence and targets
 
 ### 6. Monthly entries
 
-- [ ] `MonthList` with summary per month
-- [ ] Add a month, pre-filled from targets
-- [ ] `MonthlyEntryForm` with live over/under per category and per group
+- [x] `MonthList` with summary per month
+- [x] Add a month, pre-filled from targets
+- [x] `MonthlyEntryForm` with live over/under per category and per group
 
 ### 7. Accounts and net worth
 
-- [ ] `AccountsList` grouped by type
-- [ ] Add accounts; update balance for a month
-- [ ] Update property value for a month
-- [ ] Net worth on Overview reflects edits
+- [x] `AccountsList` grouped by type
+- [x] Add accounts; update balance for a month
+- [x] Update property value for a month
+- [x] Net worth on Overview reflects edits
 
 ### 8. Mortgage
 
-- [ ] `MortgageTermsForm`
-- [ ] `MortgageSchedule` table with per-month overrides
-- [ ] Summary: total paid, interest, capital repaid, balance, equity split
+- [x] `MortgageTermsDialog` (with "use calculated payment")
+- [x] `MortgageSchedule` table with per-month overrides
+- [x] Summary: total paid, interest, capital repaid, balance, equity split
 
 ### 9. Polish
 
-- [ ] Responsive check on mobile and desktop
-- [ ] `npm run lint` and `npm run build` pass
+- [x] Responsive check on mobile and desktop
+- [x] `npm run lint` and `npm run build` pass
 
 ## Later
 

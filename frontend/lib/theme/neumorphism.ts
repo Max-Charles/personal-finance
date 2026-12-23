@@ -13,6 +13,8 @@ export const neumorphismTheme: AppTheme = {
     textPrimary: "#4f5563",
     textSecondary: "#8b9099",
     accent: "#7b6fd6",
+    positive: "#2f9e72",
+    negative: "#d0605e",
   },
   shadows: {
     raised: `10px 10px 20px ${shadowDark}, -10px -10px 20px ${shadowLight}`,

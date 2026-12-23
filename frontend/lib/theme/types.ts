@@ -6,6 +6,8 @@ export interface ThemeColors {
   textPrimary: string;
   textSecondary: string;
   accent: string;
+  positive: string;
+  negative: string;
 }
 
 export interface ThemeShadows {
