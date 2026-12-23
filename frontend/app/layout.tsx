@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AppHeader } from "@/components/organisms/AppHeader/AppHeader";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import StyledComponentsRegistry from "@/lib/registry";
 import "./globals.css";
@@ -12,7 +13,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en">
       <body>
         <StyledComponentsRegistry>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <AppHeader />
+            {children}
+          </ThemeProvider>
         </StyledComponentsRegistry>
       </body>
     </html>

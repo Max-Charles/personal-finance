@@ -30,6 +30,11 @@ const StyledIconButton = styled.button<{ $size: number }>`
     ${pressedSurface}
   }
 
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.accent};
+    outline-offset: 3px;
+  }
+
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
