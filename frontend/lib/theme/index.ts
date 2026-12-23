@@ -1,4 +1,4 @@
-import { glassmorphismTheme } from "./glassmorphism";
+import { darkNeumorphismTheme } from "./darkNeumorphism";
 import { neumorphismTheme } from "./neumorphism";
 import type { AppTheme, ThemeMode } from "./types";
 
@@ -6,7 +6,7 @@ export type { AppTheme, ThemeMode } from "./types";
 
 export const themes: Record<ThemeMode, AppTheme> = {
   neumorphism: neumorphismTheme,
-  glassmorphism: glassmorphismTheme,
+  darkNeumorphism: darkNeumorphismTheme,
 };
 
 export const defaultThemeMode: ThemeMode = "neumorphism";

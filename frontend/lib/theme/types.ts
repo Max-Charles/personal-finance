@@ -1,4 +1,4 @@
-export type ThemeMode = "neumorphism" | "glassmorphism";
+export type ThemeMode = "neumorphism" | "darkNeumorphism";
 
 export interface ThemeColors {
   background: string;
@@ -16,7 +16,6 @@ export interface ThemeShadows {
 }
 
 export interface ThemeEffects {
-  backdropFilter?: string;
   border?: string;
 }
 

@@ -125,14 +125,19 @@ export function ThemePlayground() {
       </Grid>
 
       <ThemeToggle>
-        {(["neumorphism", "glassmorphism"] as ThemeMode[]).map((name) => (
+        {(
+          [
+            { mode: "neumorphism" as const, label: "Neumorphism" },
+            { mode: "darkNeumorphism" as const, label: "Dark neumorphism" },
+          ] satisfies { mode: ThemeMode; label: string }[]
+        ).map(({ mode: themeMode, label }) => (
           <Button
-            key={name}
-            onClick={() => setMode(name)}
-            disabled={mode === name}
-            aria-pressed={mode === name}
+            key={themeMode}
+            onClick={() => setMode(themeMode)}
+            disabled={mode === themeMode}
+            aria-pressed={mode === themeMode}
           >
-            {name}
+            {label}
           </Button>
         ))}
       </ThemeToggle>

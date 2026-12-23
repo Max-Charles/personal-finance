@@ -31,11 +31,8 @@ const GlobalStyle = createGlobalStyle`
     min-height: 100vh;
     font-family: ${({ theme }) => theme.typography.fontFamily};
     color: ${({ theme }) => theme.colors.textPrimary};
-    background: ${({ theme }) =>
-      theme.mode === "glassmorphism"
-        ? theme.colors.background
-        : theme.colors.background};
-    transition: background 0.3s ease, color 0.2s ease;
+    background: ${({ theme }) => theme.colors.background};
+    transition: background 0.25s ease, color 0.2s ease;
   }
 `;
 

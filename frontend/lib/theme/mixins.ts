@@ -1,27 +1,26 @@
 import { css } from "styled-components";
 
-const surfaceBase = css`
+const neuSurfaceBase = css`
   background: ${({ theme }) => theme.colors.surface};
   border: ${({ theme }) => theme.effects.border ?? "none"};
-  backdrop-filter: ${({ theme }) => theme.effects.backdropFilter ?? "none"};
-  -webkit-backdrop-filter: ${({ theme }) =>
-    theme.effects.backdropFilter ?? "none"};
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   color: ${({ theme }) => theme.colors.textPrimary};
 `;
 
 export const raisedSurface = css`
-  ${surfaceBase}
+  ${neuSurfaceBase}
   border-radius: ${({ theme }) => theme.radius.lg}px;
   box-shadow: ${({ theme }) => theme.shadows.raised};
 `;
 
 export const raisedSurfaceSm = css`
-  ${surfaceBase}
+  ${neuSurfaceBase}
   box-shadow: ${({ theme }) => theme.shadows.raisedSm};
 `;
 
 export const insetSurface = css`
-  ${surfaceBase}
+  ${neuSurfaceBase}
   border-radius: ${({ theme }) => theme.radius.pill}px;
   box-shadow: ${({ theme }) => theme.shadows.inset};
 `;
