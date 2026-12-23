@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styled from "styled-components";
 import { AccountMenu } from "@/components/molecules/AccountMenu/AccountMenu";
+import { ThemeToggle } from "@/components/molecules/ThemeToggle/ThemeToggle";
 import {
   CONTENT_MAX_WIDTH_PX,
   DESKTOP_NAV_BREAKPOINT_PX,
@@ -44,9 +45,12 @@ const Inner = styled.div`
   }
 `;
 
-const AccountSlot = styled.div`
+const Actions = styled.div`
   order: 1;
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.sm}px;
 
   @media (min-width: ${DESKTOP_NAV_BREAKPOINT_PX}px) {
     order: 2;
@@ -132,9 +136,10 @@ export function AppHeader() {
   return (
     <Header>
       <Inner>
-        <AccountSlot>
+        <Actions>
+          <ThemeToggle />
           <AccountMenu />
-        </AccountSlot>
+        </Actions>
         <Nav aria-label="Primary">
           <NavList>
             {NAV_LINKS.map(({ href, label }) => {
